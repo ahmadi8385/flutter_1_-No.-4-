@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
-  int satu = 5; 
-  int dua = 10; 
+  int satu = 5;
+  int dua = 10;
 
   print(satu > dua);
 }
@@ -13,41 +13,41 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: CombineTextPage()
-    );
+    return MaterialApp(home: CombineNumberPage());  
   }
 }
 
-class CombineTextPage extends StatefulWidget {
-  const CombineTextPage({super.key});
+class CombineNumberPage extends StatefulWidget {
+  const CombineNumberPage({super.key});
   @override
-  State<CombineTextPage> createState() => _CombineTextPageState(); 
+  State<CombineNumberPage> createState() => _CombineNumberPageState();
 }
 
-class _CombineTextPageState extends State<CombineTextPage> {
+class _CombineNumberPageState extends State<CombineNumberPage> {
   final TextEditingController input1 = TextEditingController();
   final TextEditingController input2 = TextEditingController();
-  String result = ""; 
+  String result = "";
 
-  void combineText(){
+  void combineNumbers() {
     setState(() {
-      result = input1.text + " " + input2.text;
+      double num1 = double.tryParse(input1.text) ?? 0;
+      double num2 = double.tryParse(input2.text) ?? 0;
+      result = (num1 + num2).toString();
     });
   }
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Simple combine")), 
+      appBar: AppBar(title: const Text("Simple combine")),
       body: Padding(
-        padding: const EdgeInsets.all(16), 
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             TextField(
               controller: input1,
               decoration: const InputDecoration(
-                labelText: "nama",
+                labelText: "input 1",
                 border: OutlineInputBorder(),
               ),
             ),
@@ -60,15 +60,15 @@ class _CombineTextPageState extends State<CombineTextPage> {
               ),
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: combineText,
-              child: const Text("Combine"),
+            ElevatedButton( 
+              onPressed: combineNumbers,
+              child: const Text("total"),
             ),
             const SizedBox(height: 16),
             Text(result),
           ],
-        )
-      )
+        ),
+      ),
     );
   }
 }
